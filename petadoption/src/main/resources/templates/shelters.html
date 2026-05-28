@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refugios</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<header class="header">
+    <div class="container">
+        <h1>Gestion de Refugios</h1>
+        <p>Vista por entidad para administrar la informacion principal de cada refugio.</p>
+        <nav class="nav">
+            <a th:href="@{/users}">Usuarios</a>
+            <a th:href="@{/shelters}">Refugios</a>
+            <a th:href="@{/pets}">Mascotas</a>
+            <a th:href="@{/requests}">Solicitudes</a>
+            <a th:href="@{/adoptions}">Adopciones</a>
+        </nav>
+    </div>
+</header>
+<main class="container grid">
+    <section class="card">
+        <h2>Lista de refugios</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Direccion</th>
+                <th>Telefono</th>
+                <th>Correo</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="shelter : ${shelters}">
+                <td th:text="${shelter.id}">1</td>
+                <td th:text="${shelter.name}">Refugio</td>
+                <td th:text="${shelter.address}">Direccion</td>
+                <td th:text="${shelter.phone}">123</td>
+                <td th:text="${shelter.email}">mail@mail.com</td>
+                <td>
+                    <div class="actions">
+                        <a class="button button-secondary" th:href="@{/shelters/{id}/edit(id=${shelter.id})}">Editar</a>
+                        <form class="inline" th:action="@{/shelters/{id}/delete(id=${shelter.id})}" method="post">
+                            <button class="button button-danger" type="submit">Eliminar</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+    <section class="card">
+        <h2 th:text="${editing} ? 'Editar refugio' : 'Nuevo refugio'">Nuevo refugio</h2>
+        <form th:action="@{/shelters/save}" th:object="${shelterForm}" method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <label for="name">Nombre</label>
+            <input id="name" type="text" th:field="*{name}">
+            <div class="error-text" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+
+            <label for="address">Direccion</label>
+            <input id="address" type="text" th:field="*{address}">
+            <div class="error-text" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></div>
+
+            <label for="phone">Telefono</label>
+            <input id="phone" type="text" th:field="*{phone}">
+            <div class="error-text" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></div>
+
+            <label for="email">Correo</label>
+            <input id="email" type="email" th:field="*{email}">
+            <div class="error-text" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+
+            <div class="actions">
+                <button class="button button-primary" type="submit">Guardar</button>
+                <a class="button button-secondary" th:if="${editing}" th:href="@{/shelters}">Cancelar</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

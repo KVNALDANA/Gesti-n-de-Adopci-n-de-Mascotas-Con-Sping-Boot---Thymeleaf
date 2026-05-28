@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-PetadoptionApplication<petadoption>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.example.petadoption.PetadoptionApplication",
+            "projectName": "petadoption",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

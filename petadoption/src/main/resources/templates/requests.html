@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitudes</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<header class="header">
+    <div class="container">
+        <h1>Gestion de Solicitudes</h1>
+        <p>Las validaciones impiden crear solicitudes para mascotas que ya fueron adoptadas.</p>
+        <nav class="nav">
+            <a th:href="@{/users}">Usuarios</a>
+            <a th:href="@{/shelters}">Refugios</a>
+            <a th:href="@{/pets}">Mascotas</a>
+            <a th:href="@{/requests}">Solicitudes</a>
+            <a th:href="@{/adoptions}">Adopciones</a>
+        </nav>
+    </div>
+</header>
+<main class="container grid">
+    <section class="card">
+        <h2>Lista de solicitudes</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Fecha</th>
+                <th>Estado</th>
+                <th>Usuario</th>
+                <th>Mascota</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="request : ${requests}">
+                <td th:text="${request.id}">1</td>
+                <td th:text="${request.requestDate}">2026-05-07</td>
+                <td><span class="badge" th:text="${request.status}">Pending</span></td>
+                <td th:text="${request.userName}">Ana</td>
+                <td th:text="${request.petName}">Luna</td>
+                <td>
+                    <div class="actions">
+                        <a class="button button-secondary" th:href="@{/requests/{id}/edit(id=${request.id})}">Editar</a>
+                        <form class="inline" th:action="@{/requests/{id}/approve(id=${request.id})}" method="post">
+                            <button class="button button-success" type="submit">Aprobar</button>
+                        </form>
+                        <form class="inline" th:action="@{/requests/{id}/delete(id=${request.id})}" method="post">
+                            <button class="button button-danger" type="submit">Eliminar</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+    <section class="card">
+        <h2 th:text="${editing} ? 'Editar solicitud' : 'Nueva solicitud'">Nueva solicitud</h2>
+        <form th:action="@{/requests/save}" th:object="${requestForm}" method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <label for="requestDate">Fecha</label>
+            <input id="requestDate" type="date" th:field="*{requestDate}">
+            <div class="error-text" th:if="${#fields.hasErrors('requestDate')}" th:errors="*{requestDate}"></div>
+
+            <label for="status">Estado</label>
+            <select id="status" th:field="*{status}">
+                <option value="">Selecciona una opcion</option>
+                <option value="Pending">Pending</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+            <div class="error-text" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></div>
+
+            <label for="userId">Usuario</label>
+            <select id="userId" th:field="*{userId}">
+                <option value="">Selecciona un usuario</option>
+                <option th:each="user : ${users}" th:value="${user.id}" th:text="${user.name}"></option>
+            </select>
+            <div class="error-text" th:if="${#fields.hasErrors('userId')}" th:errors="*{userId}"></div>
+
+            <label for="petId">Mascota</label>
+            <select id="petId" th:field="*{petId}">
+                <option value="">Selecciona una mascota</option>
+                <option th:each="pet : ${pets}" th:value="${pet.id}" th:text="${pet.name + ' - ' + pet.adoptionStatus}"></option>
+            </select>
+            <div class="error-text" th:if="${#fields.hasErrors('petId')}" th:errors="*{petId}"></div>
+
+            <div class="actions">
+                <button class="button button-primary" type="submit">Guardar</button>
+                <a class="button button-secondary" th:if="${editing}" th:href="@{/requests}">Cancelar</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

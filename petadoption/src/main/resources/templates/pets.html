@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mascotas</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<header class="header">
+    <div class="container">
+        <h1>Gestion de Mascotas</h1>
+        <p>Las mascotas usan DTOs para manejar el refugio por id y no exponer la entidad completa.</p>
+        <nav class="nav">
+            <a th:href="@{/users}">Usuarios</a>
+            <a th:href="@{/shelters}">Refugios</a>
+            <a th:href="@{/pets}">Mascotas</a>
+            <a th:href="@{/requests}">Solicitudes</a>
+            <a th:href="@{/adoptions}">Adopciones</a>
+        </nav>
+    </div>
+</header>
+<main class="container grid">
+    <section class="card">
+        <h2>Lista de mascotas</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Especie</th>
+                <th>Edad</th>
+                <th>Salud</th>
+                <th>Adopcion</th>
+                <th>Refugio</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="pet : ${pets}">
+                <td th:text="${pet.id}">1</td>
+                <td th:text="${pet.name}">Luna</td>
+                <td th:text="${pet.species}">Perro</td>
+                <td th:text="${pet.age}">2</td>
+                <td th:text="${pet.healthStatus}">Sano</td>
+                <td><span class="badge" th:text="${pet.adoptionStatus}">Available</span></td>
+                <td th:text="${pet.shelterName}">Refugio</td>
+                <td>
+                    <div class="actions">
+                        <a class="button button-secondary" th:href="@{/pets/{id}/edit(id=${pet.id})}">Editar</a>
+                        <form class="inline" th:action="@{/pets/{id}/delete(id=${pet.id})}" method="post">
+                            <button class="button button-danger" type="submit">Eliminar</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+    <section class="card">
+        <h2 th:text="${editing} ? 'Editar mascota' : 'Nueva mascota'">Nueva mascota</h2>
+        <form th:action="@{/pets/save}" th:object="${petForm}" method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <label for="name">Nombre</label>
+            <input id="name" type="text" th:field="*{name}">
+            <div class="error-text" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+
+            <label for="species">Especie</label>
+            <input id="species" type="text" th:field="*{species}">
+            <div class="error-text" th:if="${#fields.hasErrors('species')}" th:errors="*{species}"></div>
+
+            <label for="age">Edad</label>
+            <input id="age" type="number" th:field="*{age}">
+            <div class="error-text" th:if="${#fields.hasErrors('age')}" th:errors="*{age}"></div>
+
+            <label for="healthStatus">Estado de salud</label>
+            <input id="healthStatus" type="text" th:field="*{healthStatus}">
+            <div class="error-text" th:if="${#fields.hasErrors('healthStatus')}" th:errors="*{healthStatus}"></div>
+
+            <label for="adoptionStatus">Estado de adopcion</label>
+            <select id="adoptionStatus" th:field="*{adoptionStatus}">
+                <option value="">Selecciona una opcion</option>
+                <option value="Available">Available</option>
+                <option value="Pending">Pending</option>
+                <option value="Adopted">Adopted</option>
+            </select>
+            <div class="error-text" th:if="${#fields.hasErrors('adoptionStatus')}" th:errors="*{adoptionStatus}"></div>
+
+            <label for="shelterId">Refugio</label>
+            <select id="shelterId" th:field="*{shelterId}">
+                <option value="">Selecciona un refugio</option>
+                <option th:each="shelter : ${shelters}" th:value="${shelter.id}" th:text="${shelter.name}"></option>
+            </select>
+            <div class="error-text" th:if="${#fields.hasErrors('shelterId')}" th:errors="*{shelterId}"></div>
+
+            <div class="actions">
+                <button class="button button-primary" type="submit">Guardar</button>
+                <a class="button button-secondary" th:if="${editing}" th:href="@{/pets}">Cancelar</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

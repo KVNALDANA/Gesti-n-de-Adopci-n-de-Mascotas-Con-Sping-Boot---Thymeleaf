@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<header class="header">
+    <div class="container">
+        <h1>Gestion de Usuarios</h1>
+        <p>CRUD web con Thymeleaf usando DTOs y validaciones.</p>
+        <nav class="nav">
+            <a th:href="@{/users}">Usuarios</a>
+            <a th:href="@{/shelters}">Refugios</a>
+            <a th:href="@{/pets}">Mascotas</a>
+            <a th:href="@{/requests}">Solicitudes</a>
+            <a th:href="@{/adoptions}">Adopciones</a>
+        </nav>
+    </div>
+</header>
+<main class="container grid">
+    <section class="card">
+        <h2>Lista de usuarios</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Telefono</th>
+                <th>Direccion</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="user : ${users}">
+                <td th:text="${user.id}">1</td>
+                <td th:text="${user.name}">Ana</td>
+                <td th:text="${user.email}">ana@mail.com</td>
+                <td th:text="${user.phone}">123</td>
+                <td th:text="${user.address}">Bogota</td>
+                <td>
+                    <div class="actions">
+                        <a class="button button-secondary" th:href="@{/users/{id}/edit(id=${user.id})}">Editar</a>
+                        <form class="inline" th:action="@{/users/{id}/delete(id=${user.id})}" method="post">
+                            <button class="button button-danger" type="submit">Eliminar</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+    <section class="card">
+        <h2 th:text="${editing} ? 'Editar usuario' : 'Nuevo usuario'">Nuevo usuario</h2>
+        <form th:action="@{/users/save}" th:object="${userForm}" method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <label for="name">Nombre</label>
+            <input id="name" type="text" th:field="*{name}">
+            <div class="error-text" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+
+            <label for="email">Correo</label>
+            <input id="email" type="email" th:field="*{email}">
+            <div class="error-text" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+
+            <label for="phone">Telefono</label>
+            <input id="phone" type="text" th:field="*{phone}">
+            <div class="error-text" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></div>
+
+            <label for="address">Direccion</label>
+            <input id="address" type="text" th:field="*{address}">
+            <div class="error-text" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></div>
+
+            <div class="actions">
+                <button class="button button-primary" type="submit">Guardar</button>
+                <a class="button button-secondary" th:if="${editing}" th:href="@{/users}">Cancelar</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

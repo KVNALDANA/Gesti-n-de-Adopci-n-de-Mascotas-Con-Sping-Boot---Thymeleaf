@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<header class="header">
+    <div class="container">
+        <h1>Ocurrio un problema</h1>
+        <p>El proyecto mostro una excepcion controlada y la estamos presentando de forma amigable.</p>
+    </div>
+</header>
+<main class="container">
+    <section class="card">
+        <span class="badge" th:text="'Estado ' + ${status}">Estado 500</span>
+        <h2 th:text="${error}">Error</h2>
+        <p th:text="${message}">Mensaje del error</p>
+        <a class="button button-primary" th:href="@{/users}">Volver al inicio</a>
+    </section>
+</main>
+</body>
+</html>
